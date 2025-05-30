@@ -1,1 +1,3 @@
-console.log('Happy developing ✨')
+const editBtn= document.querySelector(".edit")
+const deleteBtn = document.querySelector(".delete")
+
