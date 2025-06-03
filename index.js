@@ -16,11 +16,11 @@ function addNewNote(noteText = "") {
     <div class="notes">
         <div class="tools">
            <button class="edit"><i class="fas fa-edit"></i></button>
-            <button class="delete"><i class="fas fa-trash-alt"></i></button>
+           <button class="delete"><i class="fas fa-trash-alt"></i></button>
         </div>
-        <div class="main hidden">
+        <div class="main ${noteText ? "" : "hidden"}">
         </div>
-        <textarea></textarea>
+        <textarea class="${noteText ? "hidden" : ""}"></textarea>
     </div>`
 
     const editBtn = note.querySelector(".edit")
@@ -30,7 +30,7 @@ function addNewNote(noteText = "") {
     const textArea = note.querySelector("textarea")
 
     textArea.value = noteText
-
+    main.innerHTML = marked(noteText)
 
     editBtn.addEventListener("click", function () {
         main.classList.toggle("hidden")
