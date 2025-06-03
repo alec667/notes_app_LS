@@ -1,7 +1,14 @@
 const addBtn = document.getElementById("add")
 
+const notes = JSON.parse(localStorage.getItem("notes"))
 
-function addNewNote() {
+if (notes) {
+    notes.forEach((note) => {
+        addNewNote(note)
+    })
+}
+
+function addNewNote(noteText = "") {
     const note = document.createElement("div")
     note.classList.add("note")
 
@@ -22,6 +29,9 @@ function addNewNote() {
     const main = note.querySelector(".main")
     const textArea = note.querySelector("textarea")
 
+    textArea.value = noteText
+
+
     editBtn.addEventListener("click", function () {
         main.classList.toggle("hidden")
         textArea.classList.toggle("hidden")
@@ -29,12 +39,15 @@ function addNewNote() {
 
     deleteBtn.addEventListener("click", function () {
         note.remove()
+        updateLocalStorage()
 
     })
 
     textArea.addEventListener("input", function (e) {
         const {value} = e.target
         main.innerHTML = marked(value)
+
+        updateLocalStorage()
     })
 
 
@@ -44,3 +57,15 @@ function addNewNote() {
 addBtn.addEventListener("click", function () {
     addNewNote()
 })
+
+function updateLocalStorage() {
+    const notesText = document.querySelectorAll("textarea")
+    const notes = []
+
+    notesText.forEach((note) => {
+        notes.push(note.value)
+    })
+
+    localStorage.setItem("notes", JSON.stringify(notes))
+}
+
