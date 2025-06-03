@@ -13,21 +13,32 @@ body {
     padding-top: 3rem;
 }
 
-.notes {
+.add{
+    background-color: #9ec862;
+    border-radius: 3px;
+    border: none;
+    color: white;
+    padding: 0.5rem 1rem;
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+}
+
+.note {
     background-color: #ffffff;
     margin: 20px;
     height: 400px;
     width: 400px;
 }
 
-.notes .tools {
+.note .tools {
     background-color: #9ec862;
     display: flex;
     justify-content: flex-end;
     padding: 0.5rem;
 }
 
-.notes .tools button {
+.note .tools button {
     background-color: transparent;
     border: none;
     color: white;
@@ -36,14 +47,14 @@ body {
     margin-left: 0.5rem;
 }
 
-.notes .main {
+.note .main {
     background-color: #eee;
     overflow: hidden;
     height: 400px;
     width: 100%;
 }
 
-.notes textarea {
+.note textarea {
     outline: none;
     font-family: inherit;
     font-size: 1.2rem;
@@ -52,6 +63,6 @@ body {
     width: 100%;
 }
 
-.notes .hidden{
+.note .hidden {
     display: none;
 }
