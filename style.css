@@ -10,6 +10,7 @@ body {
     flex-wrap: wrap;
     font-family: "Poppins", sans-serif;
     margin: 0;
+    padding-top: 3rem;
 }
 
 .notes {
@@ -28,24 +29,27 @@ body {
 
 .notes .tools button {
     background-color: transparent;
-    color: white;
     border: none;
+    color: white;
+    cursor: pointer;
     font-size: 1rem;
     margin-left: 0.5rem;
 }
 
 .notes .main {
-    display: none;
+    background-color: #eee;
+    overflow: hidden;
+    height: 400px;
     width: 100%;
-    height: 100%;
 }
 
 .notes textarea {
     outline: none;
     font-family: inherit;
+    font-size: 1.2rem;
     border: none;
+    height: 400px;
     width: 100%;
-    height: 100%;
 }
 
 .notes .hidden{
